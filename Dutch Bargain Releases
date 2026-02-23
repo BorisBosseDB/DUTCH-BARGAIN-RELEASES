@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wartaal Pre-Order</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background:#f7f7f7; }
+.container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; }
+h1 { font-size: 24px; margin-top: 0; }
+.beer { border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+button { width: 100%; padding: 15px; background: #1DB954; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; }
+select, input { width: 100%; padding: 10px; margin-top: 10px; }
+.small { font-size: 14px; color: gray; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🍺 Reserveer specials kwartaal 2 & 3</h1>
+<p>Kleine batch. Beperkte oplage. QR-reserveringen krijgen voorrang.</p>
+
+<div class="beer">
+<h2>Specials 2</h2>
+<p>Niet gemaakt om braaf te zijn. Wel om hard te gaan op tap.</p>
+<label>Aantal fusten:</label>
+<select id="wartaal2">
+<option value="0">Kies aantal</option>
+<option value="1">1 fust</option>
+<option value="2">2 fusten</option>
+<option value="4">4 fusten</option>
+<option value="6">6 fusten</option>
+</select>
+</div>
+
+<div class="beer">
+<h2>Wartaal 3</h2>
+<p>Meer diepte. Meer karakter. Voor zaken die durven.</p>
+<label>Aantal fusten:</label>
+<select id="wartaal3">
+<option value="0">Kies aantal</option>
+<option value="1">1 fust</option>
+<option value="2">2 fusten</option>
+<option value="4">4 fusten</option>
+<option value="6">6 fusten</option>
+</select>
+</div>
+
+<div class="beer">
+<h2>Jouw zaak (optioneel, maar handig)</h2>
+<label>Naam zaak:</label>
+<input id="zaak" type="text" placeholder="Bijv. Café de Tapper">
+</div>
+
+<p class="small">Reservering is bindend na bevestiging. Bevestiging binnen 24 uur.</p>
+
+<button onclick="sendWhatsApp()">🟢 Reserveer mijn Wartaal</button>
+
+</div>
+
+<script>
+function sendWhatsApp() {
+    var w2 = document.getElementById("wartaal2").value;
+    var w3 = document.getElementById("wartaal3").value;
+    var zaak = document.getElementById("zaak").value.trim();
+
+    if (w2 == 0 && w3 == 0) {
+        alert("Selecteer minimaal 1 bier om te reserveren.");
+        return;
+    }
+
+    var message = "Hi Dutch Bargain,%0A%0AIk reserveer:%0A";
+
+    if (w2 != 0) message += "- Wartaal 2: " + w2 + " fusten%0A";
+    if (w3 != 0) message += "- Wartaal 3: " + w3 + " fusten%0A";
+
+    if (zaak) message += "%0AZaak: " + encodeURIComponent(zaak) + "%0A";
+
+    message += "%0ALevering: Eerstvolgende ronde.%0A%0AGroet,";
+
+    window.open("https://wa.me/31634647531?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
